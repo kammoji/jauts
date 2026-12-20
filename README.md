@@ -66,6 +66,30 @@ on a pad.
 - The patched game needs about 25 KB more conventional memory than the original.
 - Tested in DOSBox 0.74-3. Not tested on a real DOS computer.
 
+## Source code
+
+| File | What it is |
+|---|---|
+| [`src/bot.c`](src/bot.c) | The computer pilot |
+| [`src/entry.asm`](src/entry.asm) | Entry point between the game and the pilot |
+| [`src/build.py`](src/build.py) | Patches the game and builds the installer |
+| [`src/install.asm`](src/install.asm) | `JINSTALL.COM` |
+| [`src/patcher_template.py`](src/patcher_template.py) | Python version of the installer |
+| [`src/logo.py`](src/logo.py) | Draws the logo |
+| [`test/`](test/) | Runs matches in a headless DOSBox and reads the game's memory (Linux) |
+
+The pilot plays by the same rules as you: every frame it sets the same five controls (thrust, left, right,
+gun and special weapon) that the keyboard does. It finds a route through the level, tries manoeuvres in a
+copy of the game's flight physics, and aims ahead of its target.
+
+The patch changes 166 bytes of `AUTS.EXE` and adds the pilot as a new code segment after the game's stack.
+
+To build, you need Python 3, `nasm`, GNU binutils and a clang that can target 16-bit x86:
+
+    python3 src/build.py path/to/AUTS.EXE build clang
+
+This writes `build/JAUTS.EXE` and the installers in `dist/`.
+
 ## Kudos
 
 All the glory belongs to the people who made AUTS:
