@@ -5,7 +5,7 @@
 AUTS is a legendary Finnish cave-flying shooter for DOS from 1995: V-shaped ships, gravity, split screen
 and an arsenal of wonderful weapons. It always needed a friend on the same keyboard.
 
-Not anymore. This patch adds computer-controlled ships.
+Not anymore. This patch adds computer-controlled ships. Up to 4 of them.
 
 **The game is not included.** You need your own copy of the original, version 1.20.
 
