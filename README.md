@@ -11,18 +11,30 @@ Not anymore. This patch adds computer-controlled ships.
 
 ## Install in DOSBox
 
-1. Download the original game, [`auts120.zip`, from the Internet Archive](https://archive.org/details/auts120),
-   and unzip it to a folder, for example `C:\GAMES\AUTS` or `~/auts`.
-2. Download [`JINSTALL.COM`](https://github.com/kammoji/jauts/raw/main/JINSTALL.COM) to the same folder.
-3. Start DOSBox and type (with your own folder on the first line):
+1. Install [DOSBox](https://www.dosbox.com) if you don't have it yet.
+2. Download the original game, [`auts120.zip`, from the Internet Archive](https://archive.org/details/auts120),
+   and unzip it to a folder.
+3. Download [`JINSTALL.COM`](https://github.com/kammoji/jauts/raw/main/JINSTALL.COM) to the same folder.
+4. Start DOSBox and type the lines below, with your own folder on the first line.
 
-       mount c ~/auts
-       c:
-       jinstall
-       jauts
+On Windows, if the game is in `C:\games\auts`:
 
-That's it. The installer makes a new file, `JAUTS.EXE`. Your original `AUTS.EXE` is not changed, and from
-now on you only need to type `jauts`.
+    mount c C:\games\auts
+    c:
+    jinstall
+    jauts
+
+On Linux or macOS, if the game is in `~/auts`:
+
+    mount c ~/auts
+    c:
+    jinstall
+    jauts
+
+That's it. The installer makes a new file, `JAUTS.EXE`. Your original `AUTS.EXE` is not changed. Next time,
+skip the `jinstall` line.
+
+Windows can't run DOS programs from the Command Prompt, so use DOSBox on Windows too.
 
 If the game runs slowly, press Ctrl+F12 in DOSBox to speed it up.
 
