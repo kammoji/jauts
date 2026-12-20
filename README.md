@@ -82,7 +82,8 @@ The pilot plays by the same rules as you: every frame it sets the same five cont
 gun and special weapon) that the keyboard does. It finds a route through the level, tries manoeuvres in a
 copy of the game's flight physics, and aims ahead of its target.
 
-The patch changes 166 bytes of `AUTS.EXE` and adds the pilot as a new code segment after the game's stack.
+The patch changes 185 bytes of `AUTS.EXE` and adds the pilot as a new code segment after the game's stack.
+It also turns the floating "1.20" on the title screen into "1.20 JAUTS!", drawn with the game's own font.
 
 To build, you need Python 3, `nasm`, GNU binutils and a clang that can target 16-bit x86:
 

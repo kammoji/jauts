@@ -440,9 +440,62 @@ static void control(u32 s)
     if (n && rnd()%SKILL[level].special == 0) G8(s+S_SPECIAL)=1;
 }
 
+/* ---- title screen: the floating "1.20" becomes "1.20" + "JAUTS!" ----
+ * The game normally prints "1.20" with its marble font and grabs it as a
+ * bitmap. We build the bitmap from the same font instead, with a second line. */
+#define FONT_PTR  0x3ac0          /* far pointer to the 16x16 marble font */
+#define TITLE_PTR 0xc95a          /* far pointer to the floating bitmap   */
+#define TW 86
+#define L1 16                     /* "1.20": full size  */
+#define GAP 3                     /* rows between the lines */
+#define L2 16                     /* "JAUTS!" */
+static u8 title[4 + TW*(L1+GAP+L2)];
+
+static u32 font_px(int ch, int x, int y)  /* glyphs are stored column by column */
+{
+    u32 v, p = G16(FONT_PTR) + ((ch-0x20)<<8) + x*16 + y; u16 seg = G16(FONT_PTR+2);
+    __asm__ volatile("movw %w1,%%gs\n\tmovzbl %%gs:(%2),%0" : "=r"(v) : "r"(seg), "r"(p&0xffff));
+    return v;
+}
+/* exclamation mark: the font has none, so use the stem of I and the full stop */
+static u32 glyph(int ch, int x, int y)
+{
+    if (ch != '!') return font_px(ch, x, y);
+    if (y <= 9) return font_px('I', x, y);
+    return y >= 11 ? font_px('.', x+1, y) : 0;
+}
+static void span(int ch, int *a, int *b)
+{
+    int x, y; *a = 16; *b = -1;
+    for (x=0; x<16; x++) for (y=0; y<16; y++) if (glyph(ch,x,y)) { if (x<*a) *a=x; if (x>*b) *b=x; }
+}
+static void build_title(void)
+{
+    static const char two[] = "JAUTS!";
+    int i, x, y, w = 0, a, b, pos;
+    u8 *px = title + 4;
+    ((u16 *)title)[0] = TW; ((u16 *)title)[1] = L1+GAP+L2;
+    for (i=0; i<4; i++)                                  /* exactly as the game prints it */
+        for (x=0; x<16; x++) for (y=0; y<16; y++) {
+            int tx = (TW-70)/2 + i*17 + x;
+            if (tx < TW) { u32 v = font_px("1.20"[i], x, y); if (v) px[y*TW+tx] = v; }
+        }
+    for (i=0; two[i]; i++) { span(two[i], &a, &b); w += b-a+1 + (two[i+1] ? 1 : 0); }
+    pos = (TW-w)/2;
+    for (i=0; two[i]; i++) {
+        span(two[i], &a, &b);
+        for (x=a; x<=b; x++) for (y=0; y<L2; y++) {
+            u32 v = glyph(two[i], x, (y*15+L2/2)/(L2-1) > 15 ? 15 : (y*15+L2/2)/(L2-1));
+            if (v && pos+x-a < TW) px[(L1+GAP+y)*TW + pos+x-a] = v;
+        }
+        pos += b-a+2;
+    }
+    { u16 cs; __asm__("movw %%cs,%w0" : "=r"(cs)); G16(TITLE_PTR) = (u16)(u32)title; G16(TITLE_PTR+2) = cs; }
+}
+
 void bot_main(u32 fn, u32 row, u32 ship)
 {
     if (fn == 0) control(ship);
     else if (fn == 1) menu_space(row);
-    else ready = 0;
+    else if (fn == 2) build_title();
 }

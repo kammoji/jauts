@@ -79,6 +79,15 @@ refs, i = [], 0
 while (i := d.find(b'\xbf\x40\xd7', i, HDR+0xd8e8)) >= 0: refs.append(i); i += 1
 assert len(refs) == 4, refs
 for o, row in zip(refs, (0,1,2,2)): d[o+1:o+3] = struct.pack('<H', STR+2*row)
+# title screen: build "1.20 / JAUTS!" instead of grabbing "1.20" from the screen.
+# The far call stays in place (its segment has a relocation entry); we jump over it.
+bot_off = BLK + glue.index(bytes.fromhex('0e68'))  # the "push cs" that starts the far-call stub
+after = 0xfc9b                                       # first instruction after the far call
+title = bytes([0xb8,2,0, 0xe8]) + struct.pack('<h', bot_off-(0xfc86+6))
+title += bytes([0xeb, after-(0xfc86+len(title)+2)])
+put(0xfc86, '6a006a006a466a10ff365cc9ff365ac9', title + b'\x90'*(16-len(title)))
+TX, TY, TOW, TOH = 229, 94, 86, 60                 # where and how big it floats
+put(0xed24, '68e6006a736a466a20', bytes([0x68]) + struct.pack('<H', TX) + bytes([0x6a, TY, 0x6a, TOW, 0x6a, TOH]))
 hint = d.find(b'SPACE - Toggle players', HDR+0xd700); new = b'SPACE - Key/CPU E,M,J!'
 assert hint > 0 and len(new) == 22; d[hint:hint+22] = new
 # append our segment behind the game's data + stack area; move the stack up

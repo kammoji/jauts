@@ -20,6 +20,7 @@ try:
         g.p16(SH+i*SZ+0x44,ct[i])
         if w: g.p8(SH+i*SZ+0x1e,w[i])
     g.tap(0x15a,1.5); [g.tap(0x161,.8) for _ in range(2)]
+    print('pilots at start', [(chr(g.ship(i)['ct']+0x21), g.ship(i)['act']) for i in range(4)])
     g.tap(0x15a,2.5); t0=time.time(); prev=None; moved=[0,0]; hits=[[],[]]; n=0; rec=[]; shots=0
     lastd=[0,0]; heal=[0,0]; matches=0; up=[0,0]; ranges=[]
     while time.time()-t0<T:
