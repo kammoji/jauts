@@ -1,0 +1,18 @@
+# Local playable copy. The game is copyrighted and must never be committed.
+play/
+original/
+*.EXE
+*.exe
+*.DAT
+*.LEV
+*.FNT
+*.REK
+*.zip
+
+# Local build files
+build/
+dist/
+__pycache__/
+
+# Secrets
+*token*
