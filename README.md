@@ -41,9 +41,9 @@ If the game runs slowly, press Ctrl+F12 in DOSBox to speed it up.
 ## Play
 
 The green ship is an Easy computer player from the start, so you can go straight to a match and fly the
-red one:
+red ship. These are the keys of player one, the red ship:
 
-| Key | Red ship |
+| Key | Player one, red ship |
 |---|---|
 | Numpad 8 or ↑ | Thrust |
 | Numpad 4 and 6, or ← and → | Turn |
