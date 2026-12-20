@@ -1,4 +1,6 @@
-# jauts - A single-player mode patch for AUTS the ultimate stress relief game
+<p align="center"><img src="jauts-logo.png" alt="JAUTS!" width="560"></p>
+
+# A single-player mode patch for AUTS the ultimate stress relief game
 
 AUTS is a legendary Finnish cave-flying shooter for DOS from 1995: V-shaped ships, gravity, split screen
 and an arsenal of wonderful weapons. It always needed a friend on the same keyboard.
