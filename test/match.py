@@ -1,3 +1,5 @@
+# Copyright (C) 2026 kammoji
+# SPDX-License-Identifier: GPL-3.0-or-later
 """match.py PROJECT SCRATCH SECONDS RED GREEN [WEAPON_RED WEAPON_GREEN]  (pilots: - E M J)
 Runs a match in a headless DOSBox and prints statistics. Needs Linux and Pillow."""
 import sys,time; sys.path.insert(0,sys.path[0]); from harness import *

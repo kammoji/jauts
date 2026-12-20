@@ -1,3 +1,6 @@
+/* Copyright (C) 2026 kammoji
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
 /* CPU player for AUTS v1.20 (DOS, 1995).
  *
  * Independent code: contains nothing from the original game. It runs once per

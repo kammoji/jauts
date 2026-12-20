@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Copyright (C) 2026 kammoji
+# SPDX-License-Identifier: GPL-3.0-or-later
 """jauts - A single-player mode patch for AUTS the ultimate stress relief game
 
 Usage: python3 jauts.py [AUTS.EXE]

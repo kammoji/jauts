@@ -1,3 +1,5 @@
+; Copyright (C) 2026 kammoji
+; SPDX-License-Identifier: GPL-3.0-or-later
 ; JINSTALL.COM - makes JAUTS.EXE out of the user's own AUTS.EXE (v1.20). 386+.
 bits 16
 org 100h

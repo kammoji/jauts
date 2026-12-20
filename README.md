@@ -103,3 +103,9 @@ Thank you for the stress relief!
 
 AUTS is copyright 1995 Jaakko Lyytinen. jauts is an unofficial fan-made patch, not made or endorsed by the
 original authors, and it contains no game files.
+
+## License
+
+jauts is free software under the [GNU General Public License v3.0 or later](LICENSE). The license covers
+this repository only. AUTS itself, and therefore the patched `JAUTS.EXE` too, stays copyright of its
+original author, so do not share the game or the patched game.

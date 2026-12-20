@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Copyright (C) 2026 kammoji
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Build jauts, a single-player mode patch for AUTS v1.20.
 
 Usage: build.py ORIGINAL_AUTS.EXE OUT_DIR [CLANG COMMAND...]

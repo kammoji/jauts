@@ -1,3 +1,5 @@
+# Copyright (C) 2026 kammoji
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Runs the game in a headless DOSBox and reads/writes guest memory."""
 import os, subprocess, time, struct, shutil, pathlib, re
 DS=0x18ea0; SH=0x3b0e; SZ=0x46

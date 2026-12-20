@@ -1,3 +1,5 @@
+# Copyright (C) 2026 kammoji
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Draws the JAUTS! logo: comic book explosion, lettering and a grinning face with a sweat drop."""
 import math, random, sys
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageChops

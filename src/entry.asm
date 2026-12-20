@@ -1,3 +1,5 @@
+; Copyright (C) 2026 kammoji
+; SPDX-License-Identifier: GPL-3.0-or-later
 ; Far entry point of the AUTS CPU-player segment. Offset 0 of the segment.
 ;  AX = 0: per-frame control, DI = ship record offset in game DS
 ;  AX = 1: SPACE pressed in PLAYER SETUP, BX = row (0..3)
