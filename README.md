@@ -45,10 +45,10 @@ red one:
 
 | Key | Red ship |
 |---|---|
-| Numpad 8 | Thrust |
-| Numpad 4 and 6 | Turn |
+| Numpad 8 or ↑ | Thrust |
+| Numpad 4 and 6, or ← and → | Turn |
 | Right Shift | Gun |
-| Numpad 5 | Special weapon |
+| Numpad 5 or ↓ | Special weapon |
 
 To choose who flies each ship, open **Player Setup**, move to the ship and press **SPACE**:
 
