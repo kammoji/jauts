@@ -88,6 +88,11 @@ title += bytes([0xeb, after-(0xfc86+len(title)+2)])
 put(0xfc86, '6a006a006a466a10ff365cc9ff365ac9', title + b'\x90'*(16-len(title)))
 TX, TY, TOW, TOH = 229, 94, 86, 60                 # where and how big it floats
 put(0xed24, '68e6006a736a466a20', bytes([0x68]) + struct.pack('<H', TX) + bytes([0x6a, TY, 0x6a, TOW, 0x6a, TOH]))
+# credits header: show the patch next to the version number (same length, so nothing moves)
+old_head = b'AUTS - THE ULTIMATE STRESS RELIEF GAME          V 1.20C'
+new_head = b'AUTS - THE ULTIMATE STRESS RELIEF GAME   V 1.20C JAUTS!'
+assert len(old_head) == len(new_head) and d.count(old_head) == 1
+i = d.find(old_head); d[i:i+len(new_head)] = new_head
 hint = d.find(b'SPACE - Toggle players', HDR+0xd700); new = b'SPACE - Key/CPU E,M,J!'
 assert hint > 0 and len(new) == 22; d[hint:hint+22] = new
 # append our segment behind the game's data + stack area; move the stack up
