@@ -8,6 +8,11 @@ required to play.
 
 Not anymore. This patch adds computer-controlled ships. Up to 4 of them.
 
+<p align="center">
+<img src="screenshots/gameplay.png" alt="Split-screen match with a red, a green and a yellow ship" width="640"><br>
+<sub>Three computer pilots in the same fight, one view for each ship. Game and graphics © 1995 Jaakko Lyytinen / The KUDOS.</sub>
+</p>
+
 **The game is not included.** You need your own copy of the original, version 1.20.
 
 ## Install in DOSBox
@@ -58,6 +63,11 @@ To choose who flies each ship, open **Player Setup**, move to the ship and press
 - **M**: Medium
 - **J**: Jauts!
 
+<p align="center">
+<img src="screenshots/player-setup.png" alt="Player Setup menu with a keyboard icon and the letters E, M and J" width="640"><br>
+<sub>Player Setup: a human in the red ship against Easy, Medium and Jauts! pilots. Game and graphics © 1995 Jaakko Lyytinen / The KUDOS.</sub>
+</p>
+
 All four ships can be computer players. As in the original, the match ends when the last ship flying lands
 on a pad.
 
@@ -105,10 +115,11 @@ All the glory belongs to the people who made AUTS:
 Thank you for the stress relief!
 
 AUTS is copyright 1995 Jaakko Lyytinen. Jauts! is an unofficial fan-made patch, not made or endorsed by the
-original authors, and it contains no game files.
+original authors, and it contains no game files. The screenshots show the original game's graphics, which belong
+to their authors. They are here only to show what the patch does.
 
 ## License
 
 Jauts! is free software under the [GNU General Public License v3.0 or later](LICENSE). The license covers
-this repository only. AUTS itself, and therefore the patched `JAUTS.EXE` too, stays copyright of its
+this repository only, except for the game graphics seen in the screenshots. AUTS itself, and therefore the patched `JAUTS.EXE` too, stays copyright of its
 original author, so do not share the game or the patched game.
