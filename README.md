@@ -3,7 +3,8 @@
 # A single-player mode patch for AUTS the ultimate stress relief game
 
 AUTS is a legendary Finnish cave-flying shooter for DOS from 1995: V-shaped ships, gravity, split screen
-and an arsenal of wonderful weapons. It always needed a friend on the same keyboard.
+and an arsenal of wonderful weapons. The original game never had a single-player mode so a friend was always
+required to play.
 
 Not anymore. This patch adds computer-controlled ships. Up to 4 of them.
 
@@ -103,11 +104,11 @@ All the glory belongs to the people who made AUTS:
 
 Thank you for the stress relief!
 
-AUTS is copyright 1995 Jaakko Lyytinen. jauts is an unofficial fan-made patch, not made or endorsed by the
+AUTS is copyright 1995 Jaakko Lyytinen. Jauts! is an unofficial fan-made patch, not made or endorsed by the
 original authors, and it contains no game files.
 
 ## License
 
-jauts is free software under the [GNU General Public License v3.0 or later](LICENSE). The license covers
+Jauts! is free software under the [GNU General Public License v3.0 or later](LICENSE). The license covers
 this repository only. AUTS itself, and therefore the patched `JAUTS.EXE` too, stays copyright of its
 original author, so do not share the game or the patched game.
